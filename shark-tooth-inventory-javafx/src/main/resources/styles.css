@@ -1,0 +1,155 @@
+/* Main menu CSS */
+
+.main-menu {
+    -fx-padding: 20px;
+}
+
+/* Global CSS */
+.root {
+    -fx-font-family: "Pixeloid Sans Bold";
+}
+
+.label {
+    -fx-text-fill: white;
+}
+
+.blend {
+    -fx-background-color: #bdd0f0df;
+}
+
+.large.label {
+    -fx-font-size: 56px;
+}
+
+.large.button {
+    -fx-pref-width: 360px;
+    -fx-min-width: 360px;
+    -fx-pref-height: 120px;
+    -fx-min-height: 120px;
+    -fx-padding: 20px;
+    -fx-font-size: 28px;
+    
+}
+
+.large.text-field {
+    -fx-max-width: 500px;
+    -fx-pref-width: 500px;
+    -fx-max-height: 88px;
+    -fx-pref-height: 88px;
+    -fx-font-size: 32px;
+}
+
+.large-back {
+    -fx-font-size: 24px;
+    -fx-pref-width: 110px;
+    -fx-pref-height: 52px;
+    -fx-text-fill: white;
+}
+
+.medium.button {
+    -fx-font-size: 24px;
+    -fx-pref-width: 250px;
+    -fx-max-width: 250px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+}
+
+.medium.label {
+    -fx-font-size: 26px;
+    -fx-text-fill: black;
+}
+
+.small.label {
+    -fx-font-size: 14px;
+}
+
+.small.button {
+    -fx-padding: 5px 10px 5px 10px;
+    -fx-font-size: 14px;
+}
+
+.small.text-field, .small.combo-box {
+    -fx-pref-height: 32px;
+    -fx-pref-width: 130px;
+    -fx-font-size: 12px;
+    -fx-prompt-text-fill: rgb(61, 59, 59);
+}
+
+.small.combo-box .arrow {
+    -fx-background-color: white;
+    -fx-border-style: solid;
+    -fx-border-fill: #2950987d;
+}
+
+.error {
+    -fx-text-fill: rgb(185, 117, 117);
+}
+
+.tab {
+    -fx-padding: 8px 16px 8px 16px;
+    -fx-font-size: 16px;
+}
+
+.scroll-pane {
+    -fx-border-style: solid;
+    -fx-border-width: 3px;
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hide-background, 
+.hide-background .tab-header-area,
+.hide-background .tab-header-background,
+.hide-background .scroll-pane,
+.hide-background .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Edit GUI CSS */
+.image-preview {
+    -fx-background-color: #2950987d;
+}
+
+/* Inventory CSS */
+.paging-match.button {
+    -fx-pref-height: 18px;
+    -fx-font-size: 15px;
+    -fx-pref-width: 26px
+}
+
+.filters-and-sorts, .paging-area {
+    -fx-padding: 20px 10px 20px 10px;
+}
+
+.filters-and-sorts {
+    -fx-background-color: #2950987d;
+}
+
+.paging-area {
+    -fx-background-color: #295098df;
+}
+
+.inventory-area {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+}
+
+.detail-area {
+    -fx-background-color: #1633683c;
+    -fx-padding: 10px, 10px, 10px, 10px;
+}
+
+.statistics-box {
+    -fx-pref-width: 330px;
+    -fx-pref-height: 70px;
+    -fx-alignment: center;
+}
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-pref-width: 22px;
+}
+
+.delete.button {
+    -fx-pref-width: 64px;
+    -fx-pref-height: 76px;
+    -fx-max-width: 64px;
+    -fx-max-height: 76px;
+}

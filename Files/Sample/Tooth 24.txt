@@ -1,0 +1,6 @@
+javafx.scene.image.Image@311237ca
+31.3
+Unknown
+2023-09-12
+Lemon
+false

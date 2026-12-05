@@ -1,0 +1,6 @@
+javafx.scene.image.Image@7d6bef29
+10.1
+Unknown
+2019-06-07
+Dormant
+false
