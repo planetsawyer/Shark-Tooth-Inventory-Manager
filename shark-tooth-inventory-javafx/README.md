@@ -4,16 +4,17 @@ Download Git and Apache Maven
 For Maven, extract the file somewhere, and add its bin directory to PATH
 
 CHECK: 
-    mvn -version
-    git --version
+mvn -version
+git --version
 
 git clone https://github.com/planetsawyer/Shark-Tooth-Inventory-Manager.git
 
 Inside VS Code or some other IDE:
-    cd shark-tooth-inventory-javafx
-    mvn clean compile
 
-    mvn clean javafx:run    (optional, could just run from IDE)
+cd shark-tooth-inventory-javafx
+mvn clean compile
+
+mvn clean javafx:run    (optional, could just run from IDE)
 
 
 
