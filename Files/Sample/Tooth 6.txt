@@ -1,6 +1,6 @@
-jjqhi8hquhd.png
-24.2
-Holden Beach
-2024-09-07
-Hammerhead
-true
+javafx.scene.image.Image@7d6bef29
+10.1
+Unknown
+2019-06-07
+Great White
+false

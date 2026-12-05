@@ -48,6 +48,7 @@ public class EditSharkToothGUI {
     private StackPane editSharkToothMenu = new StackPane();
     private Optional<WritableImage> croppedImage;
     
+    // Sets up the editing/adding GUI and utilizes the ImageCropper.
     public StackPane initializeEditSharkToothGUI(Stage stage) {
         ImageView background = new ImageView(Assets.MAIN_BACKGROUND);
         Rectangle tint = new Rectangle();
@@ -57,6 +58,7 @@ public class EditSharkToothGUI {
         VBox editSharkToothImage = new VBox(10);
         StackPane imagePreviewHolder = new StackPane();
         editError.setText("");
+        editError.setStyle("-fx-text-fill: #bd6464");
 
         Assets.setStandardTint(editSharkToothMenu, tint);
         Assets.backgroundImageHandling(editSharkToothMenu, background);
@@ -97,7 +99,7 @@ public class EditSharkToothGUI {
         editSharkToothFields.getChildren().addAll(sharkToothSize, sharkToothDate, sharkToothLocation, sharkToothType);
         editSharkToothImage.getChildren().addAll(imagePreviewHolder, uploadImage);
         editSharkToothData.getChildren().addAll(editSharkToothImage, editSharkToothFields);
-        editSharkToothMenuItems.getChildren().addAll(editSharkToothLabel, editSharkToothData, editItem, editError);
+        editSharkToothMenuItems.getChildren().addAll(editSharkToothLabel, editSharkToothData, editError, editItem);
         editSharkToothMenu.getChildren().addAll(background, tint, editSharkToothMenuItems, editSharkToothBack);
 
         for (Node field : editSharkToothFields.getChildren()) {
@@ -122,6 +124,7 @@ public class EditSharkToothGUI {
         return editSharkToothMenu;
     }
 
+    // Changes text field placeholders to hold adding instructions and adds the finished product. Makes the editing/adding GUI fit for adding.
     public void initializeForAdding() {
 
         sharkToothSize.setPromptText("Enter size (mm)");
@@ -154,6 +157,7 @@ public class EditSharkToothGUI {
         });
     }
 
+    // Changes text field placeholders to hold previous values and replaces new tooth with old. Makes the editing/adding GUI fit for editing.
     public boolean initializeForEditing(Stage editInfoStage) {
         editSharkToothMenu.getChildren().remove(editSharkToothBack);
         int index = DetailArea.getSelectedIndexInActualList();
@@ -239,6 +243,7 @@ public class EditSharkToothGUI {
         return true;
     }
 
+    // Creates a shark tooth from values held in text fields, saving new user images if necessary.
     private SharkTooth createSharkToothFromValues() {
         String picture = "NONE";
         Double size = Double.parseDouble(sharkToothSize.getText());
@@ -246,7 +251,7 @@ public class EditSharkToothGUI {
         String date = sharkToothDate.getText(); // will be changed
         String type = sharkToothType.getText();
 
-        if (chosenFile != null) {
+        if (chosenFile != null) { // Did the user upload an image? If so, save it.
             Path destination = SharkToothDatabase.getUserImagesPath();
             String uniqueName = UUID.randomUUID() + "_" + chosenFile.getName(); // create unique filename
             destination = destination.resolve(uniqueName);
@@ -264,6 +269,7 @@ public class EditSharkToothGUI {
         return new SharkTooth(picture, size, location, date, type, false);
     }
 
+    // Method for refreshing information held in types/locations dropdown boxes.
     public static void refreshTypesAndLocations() {
         ArrayList<String> locationsList = SharkToothDatabase.getLocations();
         GUIManager.locationFilterDropdownBox.getItems().clear();

@@ -15,13 +15,14 @@ public class SharkToothSorting {
     public static ArrayList<SharkTooth> sortedList = new ArrayList<SharkTooth>();
     public static String currentSort = "none";
 
-
+    // Clears the applied sort.
     public static void clearSort() {
         isSorted = false;
         currentSort = "none";
         applySort();
     }
 
+    // Grabs the active filtered list, if filtered, before sorting.
     public static ArrayList<SharkTooth> getActiveFilteredList() {
         ArrayList<SharkTooth> active;
         if (SharkToothFiltering.filterOn) {
@@ -34,6 +35,7 @@ public class SharkToothSorting {
         return active;
     }
 
+    // Applies the selected sort and updates paging and statistics information. The latter is used to benefit filter changes.
     public static void applySort() { // must reapply changes in window later
         if (currentSort.equals("Largest")) {
             largestSort();
@@ -48,12 +50,16 @@ public class SharkToothSorting {
             oldestSort();
         }
         PageControls.updateMaxPages();
-        PageControls.setPageNumber(1, GUIManager.pageIndicator);
+        if (SharkToothFiltering.anyFiltersOn()) {
+            PageControls.setPageNumber(1, GUIManager.pageIndicator);
+        }
+        PageControls.setPageNumber(PageControls.getPageNumber(), GUIManager.pageIndicator);
         PageControls.displayPage(GUIManager.inventory);
         StatisticsArea.populateStatistics(GUIManager.statisticsArea);
         DetailArea.showSelectedDetailsDefault(GUIManager.detailArea);
     }
 
+    // Sorts list based on size in descending order.
     public static void largestSort() {
         sortedList.clear();
         ArrayList<SharkTooth> temp = getActiveFilteredList();
@@ -69,6 +75,7 @@ public class SharkToothSorting {
         currentSort = "Largest";
     }
 
+    // Sorts list based on size in ascending order.
     public static void smallestSort() {
         sortedList.clear();
         ArrayList<SharkTooth> temp = getActiveFilteredList();
@@ -84,6 +91,7 @@ public class SharkToothSorting {
         currentSort = "Smallest";
     }
 
+    // Sorts list based on date found, ordering by most recent first.
     public static void newestSort() {
         sortedList.clear();
         ArrayList<SharkTooth> temp = getActiveFilteredList();
@@ -99,6 +107,7 @@ public class SharkToothSorting {
         currentSort = "Newest";
     }
 
+    // Sorts list based on date found, ordering by least recent first.
     public static void oldestSort() {
         sortedList.clear();
         ArrayList<SharkTooth> temp = getActiveFilteredList();

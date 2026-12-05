@@ -36,6 +36,7 @@ public class DetailArea {
     private static VBox selectedDetails = new VBox(5);
     public static double focusAreaMultiplier = 1.8;
 
+    // Sets up the detail/focus area when there is nothing to display (nothing has been clicked on).
     public static void showSelectedDetailsDefault(VBox detailArea) {
         storeDetailArea = detailArea;
         detailArea.getChildren().clear();
@@ -68,6 +69,7 @@ public class DetailArea {
         detailArea.setAlignment(Pos.CENTER);
     }
 
+    // Show details for a clicked on tooth. Also sets up the area.
     public static void showSelectedDetails(Event event, VBox detailArea) {
         if (!(event.getTarget() instanceof ImageView)) {
             return;
@@ -100,6 +102,7 @@ public class DetailArea {
         detailArea.setAlignment(Pos.CENTER);
     }
 
+    // Responsible for displaying the details of the selected tooth, as well as edit and delete buttons
     public static void setSelectedDetails(int index) {
         selectedDetails.getChildren().clear();
 
@@ -169,6 +172,7 @@ public class DetailArea {
         });
     }
 
+    // Reconstructs position in active list based on paging position and row/column information
     public static int reconstructIndex(int row, int col) {
         int itemsPerPage = PageControls.getItemsPerPage();
         int per = (int) Math.sqrt(itemsPerPage);
@@ -185,6 +189,7 @@ public class DetailArea {
         return selectedIndex;
     }
 
+    // Uses a shark tooth's id to find the index in the actual list, not active list.
     public static int getSelectedIndexInActualList() {
         int selectedId = SharkToothDatabase.getActiveList().get(selectedIndex).getId();
 
@@ -198,10 +203,13 @@ public class DetailArea {
         return -1;
     }
 
+    // Returns true if there is a shark tooth currently selected, false otherwise.
     public static boolean isCurrentSelection() {
         return currentSelection != null;
     }
 
+    // Figures out what page the currently selected tooth belongs to, using the found index saved at an earlier point.
+    // This is useful for staying with a selected tooth when making display changes.
     public static int getCurrentSelectionPage() {
         int itemsPerPage = PageControls.getItemsPerPage();
         if (isCurrentSelection()) {
@@ -224,6 +232,7 @@ public class DetailArea {
         return 1;
     }
 
+    // Saves the found index of the first child of a page. Useful for staying in a general area when making display changes.
     public static void saveFirstChildIndex() {
         firstChildIndex = reconstructIndex(0, 0);
     }

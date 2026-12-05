@@ -29,8 +29,13 @@ public class SharkToothDatabase {
     private static Path userImages;
     private static Path userFiles;
 
+    /* 
+     * Runs at the start of the application. Responsible for creating user files or loading shark teeth 
+     * from these files. It loads all of the required assets for the application, as well as deciding some 
+     * initial paging information.
+     */
     public static void LoadDatabase() throws FileNotFoundException, IOException, URISyntaxException {
-        pathToFiles = Path.of(System.getProperty("user.home"), "SharkToothInventory");
+        pathToFiles = Path.of(System.getProperty("user.home"), "SharkToothInventory"); // Creates files directory
         try {
             Files.createDirectories(pathToFiles);
         }
@@ -46,6 +51,7 @@ public class SharkToothDatabase {
         PageControls.updateMaxPages();
     }
 
+    // Creates the user images file, if not already created.
     private static void userImagesPath() {
         userImages = Path.of(pathToFiles.toString(), "images");
         try {
@@ -56,6 +62,7 @@ public class SharkToothDatabase {
         }
     }
 
+    // Creates the user files file, if not already created.
     private static void userFilesPath() {
         userFiles = Path.of(pathToFiles.toString(), "files");
         try {
@@ -66,21 +73,24 @@ public class SharkToothDatabase {
         }
     }
 
+    // Accessor method for returning user images path.
     public static Path getUserImagesPath() {
         return userImages;
     }
 
+    // Accessor method for returning usr files path.
     public static Path getUserFilesPath () {
         return userFiles;
     }
 
+    // Puts each user file holding a specific shark tooth's information into a list, then calls to create each tooth from each file.
     private static void LoadSharkTeeth() throws FileNotFoundException, IOException {
         toothList = new ArrayList<SharkTooth>();
         String[] teethFiles = new File(userFiles.toString()).list(); // may return files out of order
 
         if (teethFiles != null && (teethFiles.length != 0)) {
             Arrays.sort(teethFiles, Comparator.comparingInt((fileName) -> // orders files so they appear consistently in inventory
-            Integer.parseInt(fileName.replace("Tooth ", "").replace(".txt", ""))));
+            Integer.parseInt(fileName.replace("Tooth ", "").replace(".txt", "")))); // sorts based on filename number
 
             for (int i = 0; i < teethFiles.length; i++) {
                 CreateSharkToothFromFiles(teethFiles[i]);
@@ -89,6 +99,7 @@ public class SharkToothDatabase {
 
     }
 
+    // Takes in a shark tooth file, reading its contents to create a SharkTooth object.
     private static void CreateSharkToothFromFiles(String toothFileName) throws FileNotFoundException, IOException {
         String toothPath = userFiles.toString() + "\\" + toothFileName;
 
@@ -113,14 +124,18 @@ public class SharkToothDatabase {
         contents.close();
     }
 
+    // Adds a shark tooth to the main list, reapplies filters, rewrites all files to user files, and updates paging information.
     public static void addSharkTooth(String picture, double size, String location, String date, String type, boolean isFavorite) throws FileNotFoundException, IOException {
         toothList.add(new SharkTooth(picture, size, location, date, type, isFavorite));
-        SharkToothFiltering.applyFilters();
+        if (SharkToothFiltering.anyFiltersOn()) {
+            SharkToothFiltering.applyFilters();
+        }
         
         WriteSharkTeethToFiles();
         PageControls.updateMaxPages();
     }
 
+    // Adds a shark tooth to the main list, reapplies filters, rewrites all files to user files, and updates paging information.
     public static void addSharkTooth(SharkTooth tooth) throws FileNotFoundException, IOException {
         toothList.add(tooth);
         PageControls.updateMaxPages();
@@ -136,6 +151,7 @@ public class SharkToothDatabase {
         WriteSharkTeethToFiles();
     }
 
+    // Removes a shark tooth from the main list, reapplies filters, rewrites all files to user files, and updates paging information.
     public static void removeSharkTooth(int index) throws FileNotFoundException, IOException {
         toothList.remove(index);
 
@@ -152,6 +168,7 @@ public class SharkToothDatabase {
         WriteSharkTeethToFiles();
     }
 
+    // Used when a tooth is changed instead of being added or removed. Updates filters and sorts, writes changes to files.
     public static void processChanges() throws FileNotFoundException, IOException {
         if (SharkToothFiltering.anyFiltersOn()) {
             SharkToothFiltering.applyFilters();
@@ -159,6 +176,7 @@ public class SharkToothDatabase {
         WriteSharkTeethToFiles();
     }
 
+    // For each tooth, writes variable information to a user file on new lines.
     public static void WriteSharkTeethToFiles() throws FileNotFoundException, IOException {
         File file = new File(userFiles.toString());
 
@@ -197,6 +215,7 @@ public class SharkToothDatabase {
         }
     }
 
+    // Grabs the list being actively used after filters/sorts.
     public static ArrayList<SharkTooth> getActiveList() {
         if (SharkToothFiltering.filterOn) {
             if (SharkToothSorting.isSorted) {
@@ -214,6 +233,7 @@ public class SharkToothDatabase {
         }
     }
 
+    // Compiles a list of all locations across shark teeth.
     public static ArrayList<String> getLocations() {
         ArrayList<String> allLocations = new ArrayList<String>();
         for (int i = 0; i < toothList.size(); i++) {
@@ -226,6 +246,7 @@ public class SharkToothDatabase {
         return allLocations;
     }
 
+    // Compiles a list of all types across shark teeth.
     public static ArrayList<String> getTypes() {
         ArrayList<String> allTypes = new ArrayList<String>();
         for (int i = 0; i < toothList.size(); i++) {

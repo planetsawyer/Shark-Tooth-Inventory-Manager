@@ -15,6 +15,7 @@ public class SharkToothFiltering {
     public static String[] currentFilters = new String[5];
     public static ArrayList<SharkTooth> filteredList = new ArrayList<SharkTooth>();    // Filtered list of shark teeth that statistics would use if applicable
 
+    // Maintains filterOn variable, calls active filters, reapplies any active sort when done.
     public static void applyFilters() { // must redisplay list (should be able to just do it in sorting)
         filteredList = new ArrayList<SharkTooth>(SharkToothDatabase.toothList);
         if (filteredList != null) {
@@ -50,6 +51,7 @@ public class SharkToothFiltering {
         }
     }
 
+    // Returns true if a filter is being used (has a value assigned to it), false otherwise.
     public static boolean anyFiltersOn() {
         for (int i = 0; i < currentFilters.length; i++) {
             if (currentFilters[i] != null) {
@@ -60,6 +62,7 @@ public class SharkToothFiltering {
         return false;
     }
 
+    // Filters list based on size, keeping teeth greater than entered size.
     public static void sizeFiltering(double filter) {
         int i = 0;
         while (i < filteredList.size()) {
@@ -73,12 +76,13 @@ public class SharkToothFiltering {
         }
     }
 
+    // Stores filter size input, and calls applyFilters() for central filter management.
     public static void filterBySize(double filter) {
         currentFilters[0] = String.valueOf(filter);
         applyFilters();
     }
 
-
+    // Filters list based on location.
     public static void locationFiltering(String filter) {
         int i = 0;
         while (i < filteredList.size()) {
@@ -92,11 +96,13 @@ public class SharkToothFiltering {
         }
     }
 
+    // Stores filter location input, and calls applyFilters() for central filter management.
     public static void filterByLocation(String filter) {
         currentFilters[1] = filter;
         applyFilters();
     }    
 
+    // Filters list based on date. Only teeth with dates later than entered date are kept.
     public static void dateFiltering(String filter) {
         LocalDate filterDate = LocalDate.parse(filter);
         int i = 0;
@@ -112,11 +118,13 @@ public class SharkToothFiltering {
         }
     }
 
+    // Stores filter date input, and calls applyFilters() for central filter management.
     public static void filterByDate(String filter) {
         currentFilters[2] = filter;
         applyFilters();
     }
 
+    // Filters list based on type.
     public static void typeFiltering(String filter) {
         int i = 0;
         while (i < filteredList.size()) {
@@ -130,11 +138,13 @@ public class SharkToothFiltering {
         }
     }
 
+    // Stores filter type input, and calls applyFilters() for central filter management.
     public static void filterByType(String filter) {
         currentFilters[3] = filter;
         applyFilters();
     }
 
+    // Filters list based on whether or not a tooth is marked as a favorite.
     public static void favoriteFiltering() {
         int i = 0;
         while (i < filteredList.size()) {
@@ -148,6 +158,7 @@ public class SharkToothFiltering {
         }
     }
 
+    // Toggles whether favorite filter is on or not, and calls applyFilters() for central filter management.
     public static void filterByFavorite() {
         if (currentFilters[4] == null) {
             currentFilters[4] = "true";
@@ -160,6 +171,7 @@ public class SharkToothFiltering {
         applyFilters();
     }
 
+    // Clears specified filters.
     public static void clearFilter(String filter) {
         if (filter.equals("size")) {
             currentFilters[0] = null;
@@ -180,6 +192,7 @@ public class SharkToothFiltering {
         applyFilters();
     }
 
+    // Clears all filters.
     public static void clearAllFilters() {
         for (int i = 0; i < currentFilters.length; i++) {
             currentFilters[i] = null;

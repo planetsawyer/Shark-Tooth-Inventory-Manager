@@ -19,13 +19,14 @@ import javafx.scene.layout.VBox;
 
 public class StatisticsArea {
 
+    // Grabs statistics information and displays it in the statistics tab. Sets special backgrounds if applicable.
     public static void populateStatistics(VBox statisticsArea) {
 
         statisticsArea.getChildren().clear();
         //HBox typesStat
         if (!(SharkToothStatistics.calculateAllStatistics())) {
             Label empty = new Label("There are no statistics to display");
-            empty.setStyle("-fx-font-size: 24px");
+            empty.setStyle("-fx-font-size: 18px");
             return;
         }
 

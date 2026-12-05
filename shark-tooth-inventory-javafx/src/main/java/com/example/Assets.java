@@ -20,10 +20,10 @@ import javafx.scene.text.Font;
 
 public class Assets {
 
-    public static Image DEFAULT_IMAGE;
-    public static Image HEART_DESELECTED;
-    public static Image HEART_SELECTED;
-    public static Image HEART_HOVER;
+    public static Image DEFAULT_IMAGE; // default image for a tooth if a user image is not found or not used.
+    public static Image HEART_DESELECTED; // bottom right heart display if tooth is not a favorite.
+    public static Image HEART_SELECTED; // bottom right heart display if tooth is a favorite.
+    public static Image HEART_HOVER; // bottom right heart display if heart is hovered over and not a favorite.
     public static Image MAIN_BACKGROUND;
     public static Image LARGE_BUTTONS_BACKGROUND;
     public static Image SMALL_FIELD_BACKGROUND;
@@ -48,10 +48,11 @@ public class Assets {
     public static Image FAVORITES_OFF;
 
     public static HashMap<String, Image> specialTypes = new HashMap<String, Image>();
-    private static int heartSize = 30;
+    private static int heartSize = 30; // sizes for bottom right heart displays of each image in inventory
     
     public static void loadAssets() {
 
+        // Load default image for a shark tooth
         DEFAULT_IMAGE = new Image(Assets.class.getResource("/images/default.png").toExternalForm(), 0, 0, true, true, true); // Default/Fallback Image
 
         // Favoriting Hearts
@@ -81,6 +82,7 @@ public class Assets {
         TIGER_STATISTCS = new Image(Assets.class.getResource("/images/tigerstatistics.png").toExternalForm(), 0, 0 , true, true, true);
         UNKNOWN_STATISTICS = new Image(Assets.class.getResource("/images/unknownstatistics.png").toExternalForm(), 0, 0 , true, true, true);
 
+        // Put all special types in a HashMap
         specialTypes.put("angel", ANGEL_STATISTICS);
         specialTypes.put("goblin", GOBLIN_STATISTCS);
         specialTypes.put("great white", GREATWHITE_STATISTCS);
@@ -92,6 +94,7 @@ public class Assets {
         specialTypes.put("thresher", THRESHER_STATISTCS);
         specialTypes.put("tiger", TIGER_STATISTCS);
 
+        // Load main font
         Font.loadFont(Assets.class.getResourceAsStream("/fonts/PixeloidSansBold-1jpBg.ttf"), 24);
 
         // Special Buttons
@@ -102,6 +105,7 @@ public class Assets {
         FAVORITES_OFF = new Image(Assets.class.getResource("/images/favoritesoff.png").toExternalForm(), 0, 0 , true, true, true);
     }
 
+    // Have background images COVER vs contain.
     public static void backgroundImageHandling(StackPane wrapper, ImageView background) {
 
         background.setPreserveRatio(true);
@@ -120,6 +124,7 @@ public class Assets {
         background.fitHeightProperty().bind(scaling.multiply(image.getHeight()));
     }
 
+    // Handles the standard tint placed on the main background image.
     public static void setStandardTint(StackPane wrapper, Rectangle tint) {      
         LinearGradient gradient = new LinearGradient(
         0, 0, 0, 1,              // Start and end coordinates
@@ -135,6 +140,7 @@ public class Assets {
         tint.setOpacity(0.2);
     }
 
+    // Sets standard background properties for most assets.
     public static BackgroundImage setBackgroundProperties(Image image) {
         BackgroundImage background = new BackgroundImage(
             image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT);

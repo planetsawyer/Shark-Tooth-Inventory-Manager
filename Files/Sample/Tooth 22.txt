@@ -1,6 +1,6 @@
-javafx.scene.image.Image@311237ca
-31.3
-Unknown
-2023-09-12
-Lemon
+5268563a-4f84-47ff-a512-af840e49448e_PXL_20260402_205505475.jpg
+24.2
+Holden Beach
+2024-09-07
+Hammerhead
 false

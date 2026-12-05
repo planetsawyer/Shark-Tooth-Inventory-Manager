@@ -30,7 +30,7 @@ import java.io.IOException;
 
 public class PageControls {
 
-    private static HashMap<String, Image> imageCache = new HashMap<String, Image>();
+    private static HashMap<String, Image> imageCache = new HashMap<String, Image>(); // stores cached images
     private static int itemsPerPage = 16;
     private static int pageNumber = 1;
     private static int maxPages;
@@ -57,6 +57,7 @@ public class PageControls {
         return maxPages;
     }
 
+    // Sets number of viewable items per page, available in 9, 16, and 25. Redisplays page.
     public static void setItemsPerPage(int num, GridPane inventory, Label pageIndicator) {
         itemsPerPage = num;
         updateMaxPages();
@@ -64,6 +65,7 @@ public class PageControls {
         displayPage(inventory);
     }
 
+    // ensures accuracy of maxPages variable, sets pageIndicator label.
     public static int updateMaxPages() {
         maxPages = ((int) SharkToothDatabase.getActiveList().size() / itemsPerPage);
         if (SharkToothDatabase.getActiveList().size() % itemsPerPage != 0) {
@@ -81,6 +83,7 @@ public class PageControls {
         return maxPages;
     }
     
+    // increases the current page, displays new page, and sets relevant labels.
     public static boolean increasePage(GridPane inventory, Label pageIndicator) {
         if (pageNumber == maxPages) {
             return false;
@@ -92,6 +95,7 @@ public class PageControls {
         return true;
     }
 
+    // decreases the current page, displays new page, and sets relevant labels.
     public static boolean decreasePage(GridPane inventory, Label pageIndicator) {
         if (pageNumber == minPages) {
             return false;
@@ -103,6 +107,10 @@ public class PageControls {
         return true;
     }
 
+    /* 
+     * Responsible for displaying all items in the inventory, managing dynamic sizing, controlling favoriting image states 
+     * (also updates favoriting information in files), shows loading states, and saves some other basic information for paging decisions.
+     */
     public static void displayPage(GridPane inventory) {
 
         // clear previous inventory items

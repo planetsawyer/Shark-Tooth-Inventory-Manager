@@ -1,6 +1,0 @@
-javafx.scene.image.Image@bb7565
-10.2
-Unknown
-2022-02-02
-[???]
-false

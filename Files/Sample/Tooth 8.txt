@@ -1,6 +1,6 @@
-javafx.scene.image.Image@7d6bef29
-10.1
-Unknown
-2019-06-07
-Dormant
+a556dd16-4b70-40c9-8c5a-69a0e0ff8b0e_cursor.png
+24.2
+Holden Beach
+2024-09-07
+Hammerhead
 false

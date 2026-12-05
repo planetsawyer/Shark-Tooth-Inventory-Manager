@@ -42,7 +42,7 @@ public class GUIManager extends Application {
 
     public static Scene scene;
     public static GridPane inventory = new GridPane();
-    public static VBox statisticsArea;
+    public static VBox statisticsArea = new VBox(5);
     public static Label pageIndicator;
     public static VBox detailArea;
     public static Button favoriteFilter;
@@ -78,6 +78,7 @@ public class GUIManager extends Application {
         return fxmlLoader.load();
     }
 
+    // Creates the main menu, with buttons and a title.
     public static StackPane createMainMenu(Stage stage) {
         if (!(mainMenuWrapper == null)) {
             return mainMenuWrapper;
@@ -120,6 +121,7 @@ public class GUIManager extends Application {
 
     }
 
+    // Refers to the EditSharkToothGUI.java class to set up a GUI for adding new shark teeth.
     private static StackPane createAddSharkToothMenu(Stage stage) {
         if (!(addSharkToothWrapper == null)) {
             return addSharkToothWrapper;
@@ -132,6 +134,7 @@ public class GUIManager extends Application {
         return addSharkToothWrapper;
     }
 
+    // Creates the eentire viewing area with filters/sorts, an inventory, paging controls, a detail/focus area, and viewable statistics.
     private static StackPane createViewCollectionMenu(Stage stage) {
         if (!(viewCollectionMenu == null)) {
             return viewCollectionMenu;
@@ -191,7 +194,7 @@ public class GUIManager extends Application {
         for (int i = 0; i < locationsList.size(); i++) {
             locationFilterDropdownBox.getItems().add(locationsList.get(i));
         }
-        locationFilterDropdownBox.getItems().add(1, "None");
+        locationFilterDropdownBox.getItems().add(0, "None");
         locationFilterDropdownBox.setValue("None");
 
         locationFilter.getChildren().addAll(locationFilterLabel, locationFilterDropdownBox);
@@ -214,7 +217,7 @@ public class GUIManager extends Application {
         for (int i = 0; i < typeList.size(); i++) {
             typeFilterDropdownBox.getItems().add(typeList.get(i));
         }
-        typeFilterDropdownBox.getItems().add(1, "None");
+        typeFilterDropdownBox.getItems().add(0, "None");
         typeFilterDropdownBox.setValue("None");
 
         typeFilter.getChildren().addAll(typeFilterLabel, typeFilterDropdownBox);
@@ -359,7 +362,6 @@ public class GUIManager extends Application {
         inventory.setOnMouseClicked(event -> {DetailArea.showSelectedDetails(event, detailArea);});
 
         /* Displays statistcs tab */
-        statisticsArea = new VBox(5);
         StatisticsArea.populateStatistics(statisticsArea);
         ScrollPane statisticsScrolling = new ScrollPane(statisticsArea);
         statisticsAreaTab.setContent(statisticsScrolling);

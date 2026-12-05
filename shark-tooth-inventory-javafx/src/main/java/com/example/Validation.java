@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class Validation {
     
+    // Ensures that sizes inputted by users can be Double values.
     public static boolean checkSize(String input) {
         try {
             Double.parseDouble(input);
@@ -14,6 +15,7 @@ public class Validation {
         }
     }
 
+    // Ensures that dates inputted by users follow specified patterns.
     public static boolean checkDate(String input) {
         try {
             LocalDate.parse(input);
@@ -24,10 +26,12 @@ public class Validation {
         }
     }
 
+    // Ensures that locations inputted by users are not empty
     public static boolean checkLocation(String input) {
         return (!(input.isEmpty()));
     }
 
+    // Ensures that locations inputted by users are not empty
     public static boolean checkType(String input) {
         return checkLocation(input);
     }

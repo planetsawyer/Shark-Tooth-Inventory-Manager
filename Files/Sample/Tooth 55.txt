@@ -1,6 +1,0 @@
-javafx.scene.image.Image@556a1211
-10.2
-Unknown
-2022-02-02
-Lemon
-false

@@ -1,6 +1,6 @@
-jjqhi8hquhd.png
-24.2
-Holden Beach
-2024-09-07
-Hammerhead
-true
+javafx.scene.image.Image@7f294634
+10.3
+Unknown
+2022-02-02
+Lemon
+false

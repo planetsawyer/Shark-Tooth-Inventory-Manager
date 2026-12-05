@@ -80,7 +80,7 @@ public class ImageCropper {
 
         cropArea.getChildren().add(imageView);
 
-        cropArea.setOnMousePressed((event) -> {
+        cropArea.setOnMousePressed((event) -> { // Grab initial positions of mouse and image
             mouseStartX = event.getSceneX();
             mouseStartY = event.getSceneY();
 
@@ -88,16 +88,17 @@ public class ImageCropper {
             imageStartY = imageView.getTranslateY();
         });
 
-        cropArea.setOnMouseDragged((event) -> {
+        cropArea.setOnMouseDragged((event) -> { // calculate where image should be move to
             double newImageX = imageStartX + (event.getSceneX() - mouseStartX);
             double newImageY = imageStartY + (event.getSceneY() - mouseStartY);
 
             imageView.setTranslateX(newImageX);
             imageView.setTranslateY(newImageY);
 
-            validateImageMovements();
+            validateImageMovements(); // ensure whitespace is not shown (the user can not drag outside the bounds of the image).
         });
 
+        // Zoom slider setup
         Slider slider = new Slider(1, 3, 1);
         slider.setShowTickLabels(true);
         slider.setShowTickMarks(true);
@@ -105,7 +106,7 @@ public class ImageCropper {
         slider.setBlockIncrement(0.1);
         slider.setMaxWidth(CROP_SIZE);
 
-        slider.valueProperty().addListener((observable, oldVal, newVal) -> {
+        slider.valueProperty().addListener((observable, oldVal, newVal) -> { // Make image larger depending on zoom multiplier (illusion of getting closer).
             double zoomMultiplier = newVal.doubleValue();
 
             imageView.setFitWidth(image.getWidth() * initialScaling * zoomMultiplier);
@@ -135,21 +136,20 @@ public class ImageCropper {
         cropLabel.getStyleClass().add("medium");
         zoomLabel.getStyleClass().add("medium");
 
-        useImage.setOnAction((event) -> {
+        useImage.setOnAction((event) -> { // store the viewable parts of the image in croppedImage
             SnapshotParameters parameters = new SnapshotParameters();
-            // parameters.setViewport(new Rectangle2D(0, 0, CROP_SIZE, CROP_SIZE));
 
             croppedImage = cropArea.snapshot(parameters, new WritableImage((int) CROP_SIZE, (int) CROP_SIZE));
             cropStage.close();
         });
 
-        resetCropping.setOnAction((event) -> {
+        resetCropping.setOnAction((event) -> { // reset image positions and zoom
             imageView.setTranslateX(0); // reset Y position
             imageView.setTranslateY(0); // reset X position
             slider.setValue(1); // reset zoom
         });
 
-        cancelCropping.setOnAction((event) -> {cropStage.close();});
+        cancelCropping.setOnAction((event) -> {cropStage.close();}); // leave cropping GUI
 
         cropStage.setResizable(false);
         cropStage.setTitle("Image Cropping");
@@ -180,6 +180,7 @@ public class ImageCropper {
         imageView.setTranslateY(Math.max(-maxMovementY, Math.min(maxMovementY, currentY)));
     }
 
+    // Helper method to start the cropping
     public static Optional<WritableImage> crop(Window window, Image image) {
         ImageCropper cropper = new ImageCropper(window, image);
         cropper.cropStage.showAndWait();
